@@ -125,6 +125,16 @@ header .cl{margin:8px 0 0;font-weight:500;font-size:clamp(14px,1.5vw,20px);line-
 .gallery .frame img.on{opacity:1;transform:scale(1.06)}
 .gallery .cap{grid-column:1/13;margin:10px 0 0;font-size:13px;color:#55524B;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion: reduce){.gallery .frame img,.gallery .frame img.on{transform:none;transition:opacity 1s linear}}
+
+/* Chi sono: griglia ordinata su desktop */
+.s1{grid-auto-flow:row dense}
+.s1 .a{grid-column:5/9;margin:56px 0 0}
+.s1 .b{grid-column:9/13;margin:56px 0 0}
+.s1 .c{grid-column:1/5;margin:56px 0 0}
+.s1 .d{grid-column:5/13;margin:48px 0 0}
+/* Ho lavorato per: nomi a capo puliti, senza separatori a fine riga */
+.brands .list{display:flex;flex-wrap:wrap;gap:.18em .7em}
+.brands .list i{display:none}
 @media (max-width:800px){
   .s1 .a,.s1 .b,.s1 .c,.s1 .d{margin:0 0 20px}
   .s1 .big{margin-bottom:32px}
