@@ -124,6 +124,9 @@ header .cl{margin:8px 0 0;font-weight:500;font-size:clamp(14px,1.5vw,20px);line-
 /* immagine sempre intera, mai ingrandita oltre la sua risoluzione */
 .gallery .frame img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:auto;height:auto;max-width:100%;max-height:100%;opacity:0;transition:opacity 2s cubic-bezier(.4,0,.2,1)}
 .gallery .frame img.on{opacity:1}
+.gallery .nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:rgba(237,234,228,.82);color:var(--ink);cursor:pointer;opacity:.75;transition:opacity .4s ease,background .4s ease}
+.gallery .nav:hover,.gallery .nav:focus-visible{opacity:1;background:rgba(237,234,228,.96)}
+.gallery .nav:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .gallery .cap{grid-column:1/13;margin:10px 0 0;font-size:13px;color:#55524B;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion: reduce){.gallery .frame img{transition:opacity 1s linear}}
 @media (max-width:800px){.gallery .frame{height:min(75vh,640px)}}
@@ -179,7 +182,10 @@ header .cl{margin:8px 0 0;font-weight:500;font-size:clamp(14px,1.5vw,20px);line-
     <p class="list rv"><span>Dolce &amp; Gabbana</span> <i>·</i> <span>Campari</span> <i>·</i> <span>Ferrari</span> <i>·</i> <span>TAG Heuer</span> <i>·</i> <span>Martini &amp; Bacardi</span> <i>·</i> <span>UniCredit</span> <i>·</i> <span>Warner Bros</span> <i>·</i> <span>Procter &amp; Gamble</span> <i>·</i> <span>BTicino</span> <i>·</i> <span>Banca Sella</span> <i>·</i> <span>Ortovox</span> <i>·</i> <span>Skylotec</span></p>
   </section>
   <section class="g gallery" id="gallery" hidden aria-label="Immagini dal lavoro">
-    <div class="frame"><img alt="" id="ga"><img alt="" id="gb"></div>
+    <div class="frame"><img alt="" id="ga"><img alt="" id="gb">
+      <button type="button" class="nav prev" id="gprev" aria-label="Immagine precedente"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 6l-8 8 8 8"/></svg></button>
+      <button type="button" class="nav next" id="gnext" aria-label="Immagine successiva"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6l8 8-8 8"/></svg></button>
+    </div>
     <p class="cap" id="gcap" aria-hidden="true"></p>
   </section>
   <section class="g s3">
@@ -627,33 +633,44 @@ header .cl{margin:8px 0 0;font-weight:500;font-size:clamp(14px,1.5vw,20px);line-
 (function(){
   // Fascia immagini: una alla volta, in ordine casuale, con dissolvenza lenta
   var sec = document.getElementById('gallery'), a = document.getElementById('ga'), b = document.getElementById('gb'), cap = document.getElementById('gcap');
-  var list = [], pos = 0, front = a, timer = null, visible = false;
+  var list = [], idx = -1, front = a, timer = null, visible = false, prevB = document.getElementById('gprev'), nextB = document.getElementById('gnext');
   function shuffle(x){ for(var i=x.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=x[i]; x[i]=x[j]; x[j]=t; } return x; }
   function pad(n){ return (n<10?'0':'')+n; }
   function src(k){ return '/img/' + k.split('/').map(encodeURIComponent).join('/'); }
-  function show(){
-    if(pos >= list.length){ shuffle(list); pos = 0; }
-    var k = list[pos++], back = front === a ? b : a;
-    var pre = new Image();
+  function place(img){
+    var r = img.getBoundingClientRect(), f = img.parentNode.getBoundingClientRect();
+    var l = Math.max(0, r.left - f.left), w = r.width;
+    cap.style.paddingLeft = l + 'px';
+    prevB.style.left = (l + 12) + 'px';
+    nextB.style.left = (l + w - 60) + 'px';
+  }
+  function go(step){
+    idx = (idx + step + list.length) % list.length;
+    var n = idx, back = front === a ? b : a, pre = new Image();
     pre.onload = function(){
+      if(n !== idx) return;
       // mai oltre la risoluzione reale del file, anche sugli schermi ad alta densità
       var dpr = Math.max(1, window.devicePixelRatio || 1);
       back.style.maxWidth = 'min(100%, ' + Math.floor(pre.naturalWidth/dpr) + 'px)';
       back.style.maxHeight = 'min(100%, ' + Math.floor(pre.naturalHeight/dpr) + 'px)';
       back.src = pre.src;
       back.classList.remove('on'); void back.offsetWidth;
-      cap.style.paddingLeft = Math.max(0, (back.parentNode.clientWidth - back.getBoundingClientRect().width)/2) + 'px';
       back.classList.add('on'); front.classList.remove('on');
-      front = back;
-      cap.textContent = pad(pos) + ' / ' + pad(list.length);
+      front = back; place(back);
+      cap.textContent = pad(n+1) + ' / ' + pad(list.length);
     };
-    pre.src = src(k);
+    pre.src = src(list[n]);
+    var nx = new Image(); nx.src = src(list[(n+1) % list.length]);
   }
-  function start(){ if(!timer && list.length){ timer = setInterval(show, 7500); } }
+  function start(){ if(!timer && list.length){ timer = setInterval(function(){ go(1); }, 7500); } }
   function stop(){ clearInterval(timer); timer = null; }
+  function manual(step){ stop(); go(step); if(visible && !document.hidden) start(); }
+  prevB.addEventListener('click', function(){ manual(-1); });
+  nextB.addEventListener('click', function(){ manual(1); });
+  window.addEventListener('resize', function(){ if(front.classList.contains('on')) place(front); });
   fetch('/api/images').then(function(r){ return r.ok ? r.json() : []; }).then(function(keys){
     if(!keys || !keys.length) return;
-    list = shuffle(keys.slice()); sec.hidden = false; show();
+    list = shuffle(keys.slice()); sec.hidden = false; go(1);
     if('IntersectionObserver' in window){
       new IntersectionObserver(function(e){ visible = e[0].isIntersecting; visible && !document.hidden ? start() : stop(); }, { threshold: 0.2 }).observe(sec);
     } else { start(); }
