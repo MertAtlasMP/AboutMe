@@ -1,7 +1,12 @@
 {
   "name": "aboutme",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": "./public"
-  }
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "r2_buckets": [
+    { "binding": "IMG", "bucket_name": "aboutme-img" }
+  ]
 }
