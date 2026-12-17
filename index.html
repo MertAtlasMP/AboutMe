@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edoardo Andreoni — Curriculum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<style>
+/* Layout: un solo manifesto a schermo intero. Griglia a 12 colonne sempre intravista, forma organica al centro, in basso 25 forme che crescono da un cerchio */
+:root{--ground:#EDEAE4;--ink:#1B1B19;--mar:clamp(16px,3.2vw,48px);--gut:clamp(10px,1.6vw,24px);--font:'Hanken Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden}
+.ovg{position:fixed;inset:0;pointer-events:none;z-index:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);padding:0 var(--mar);max-width:1440px;margin:0 auto;background:repeating-linear-gradient(to bottom,transparent 0 95px,rgba(27,27,25,.07) 95px 96px)}
+.ovg i{border-left:1px solid rgba(27,27,25,.14);border-right:1px solid rgba(27,27,25,.14)}
+#stage{position:relative;z-index:1;width:100%;height:100vh;min-height:560px}
+#gl,#cv{position:absolute;inset:0;display:block;width:100%;height:100%}
+#gl{touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+#gl.drag{cursor:grabbing}
+#cv{pointer-events:none}
+.down{position:absolute;z-index:3;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;width:48px;height:48px;color:var(--ink);opacity:.55;text-decoration:none}
+.down:hover{opacity:1}
+.down svg{animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+@media (prefers-reduced-motion: reduce){.down svg{animation:none}html{scroll-behavior:auto}}
+header{position:absolute;z-index:2;top:0;left:0;right:0;pointer-events:none}
+header .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);padding:20px var(--mar) 0;max-width:1440px;margin:0 auto}
+header .id{grid-column:1/11}
+header .nm{margin:0;font-weight:800;font-size:clamp(34px,5.4vw,80px);letter-spacing:-.035em;line-height:1}
+header .rl{margin:10px 0 0;font-weight:700;font-size:clamp(18px,2vw,28px);letter-spacing:-.01em;line-height:1.15}
+header .cl{margin:8px 0 0;font-weight:500;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:#55524B}
+.m{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.m>span{display:inline-block;animation:up .85s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes up{from{transform:translateY(110%)}to{transform:translateY(0)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* sezioni sotto il poster: testo segnaposto */
+.rest{position:relative;z-index:1}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);padding:0 var(--mar);max-width:1440px;margin:0 auto}
+.label{grid-column:1/13;margin:0 0 28px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-top:2px solid var(--ink);padding-top:10px}
+.s1{padding-top:120px;padding-bottom:120px;row-gap:0}
+.s1 .big{grid-column:1/10;margin:0;font-weight:800;font-size:clamp(34px,6.4vw,100px);line-height:.95;letter-spacing:-.04em;text-wrap:balance}
+.s1 .a{grid-column:9/13;margin:56px 0 0}
+.s1 .b{grid-column:5/9;margin:-8px 0 0}
+.s2{padding-bottom:120px;row-gap:56px}
+.s2 figure{margin:0}
+.s2 .sh{width:100%;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.s2 figcaption{margin-top:10px;font-size:14px;max-width:26em}
+.s2 .f1{grid-column:1/7}.s2 .f1 .sh{height:clamp(260px,34vw,480px);clip-path:polygon(0 0,100% 100%,0 100%)}
+.s2 .f2{grid-column:8/12;margin-top:clamp(0px,8vw,120px)}.s2 .f2 .sh{height:clamp(200px,22vw,320px);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.s2 .f3{grid-column:3/8}.s2 .f3 .sh{height:clamp(200px,22vw,320px);clip-path:polygon(0 0,100% 0,100% 100%)}
+.s2 .f4{grid-column:9/13;margin-top:clamp(0px,-4vw,0px)}.s2 .f4 .sh{height:clamp(260px,34vw,480px);clip-path:polygon(0 100%,100% 0,100% 100%)}
+.s3{padding-bottom:120px}
+.s3 .row{grid-column:1/13;display:grid;grid-template-columns:subgrid;align-items:start;padding:26px 0;border-bottom:1px solid var(--ink)}
+.s3 .mk{grid-column:1/2;width:34px;height:34px;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.s3 h3{grid-column:1/7;margin:0;font-weight:800;font-size:clamp(26px,3.6vw,52px);line-height:1;letter-spacing:-.03em}
+.s3 p{grid-column:8/13;margin:0}
+.s4{padding-bottom:64px;row-gap:36px}
+.s4 .huge{grid-column:1/13;margin:0;font-weight:800;font-size:clamp(56px,14vw,224px);line-height:.85;letter-spacing:-.05em}
+.s4 p{grid-column:1/6;margin:0;font-size:19px}
+.s4 .mail{grid-column:7/13;margin:0;font-weight:800;font-size:clamp(22px,3vw,40px);letter-spacing:-.02em;align-self:end;border-bottom:3px solid var(--ink);padding-bottom:6px}
+.rest footer{padding:18px 0 28px;font-size:14px;color:#55524B}
+.rest footer .g>span:first-child{grid-column:1/7}.rest footer .g>span:last-child{grid-column:7/13}
+
+/* animazioni allo scroll (attive solo con JS e senza 'riduci movimento') */
+.js .wm{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em 0 .2em;margin:-.08em 0 -.2em}
+.js .wm>span{display:inline-block;transform:translateY(115%) rotate(4deg);transform-origin:left bottom;transition:transform 1.05s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .in .wm>span{transform:none}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .label{border-top-color:transparent;position:relative}
+.js .label::before{content:"";position:absolute;left:0;right:0;top:-2px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.js .label.in::before{transform:none}
+.js .s3 .row{border-bottom-color:transparent;position:relative}
+.js .s3 .row::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.js .s3 .row.in::after{transform:none}
+.js .s3 .row p{opacity:0;transform:translateY(20px);transition:opacity .9s ease .25s,transform .9s cubic-bezier(.2,.7,.2,1) .25s}
+.js .s3 .row.in p{opacity:1;transform:none}
+
+
+/* curriculum */
+.s1 .big{font-style:italic}
+.s1 .c{grid-column:1/5;margin:56px 0 0;font-weight:800;font-size:clamp(56px,8vw,120px);line-height:.85;letter-spacing:-.05em}
+.s1 .c small{display:block;margin-top:12px;font-size:15px;font-weight:500;letter-spacing:0;line-height:1.35;max-width:14em}
+.s1 .d{grid-column:5/13;margin:56px 0 0;font-weight:700;font-size:clamp(19px,1.8vw,24px);line-height:1.3;letter-spacing:-.01em}
+.brands{padding-bottom:120px}
+.brands .list{grid-column:1/13;margin:0;font-weight:800;font-size:clamp(26px,3.8vw,56px);line-height:1.08;letter-spacing:-.03em}
+.brands .list span{white-space:nowrap}
+.brands .list i{font-style:normal;color:#9A958A;font-weight:500}
+.xp{padding-bottom:120px}
+.xp .row{grid-column:1/13;display:grid;grid-template-columns:subgrid;align-items:start;padding:28px 0;border-bottom:1px solid var(--ink)}
+.xp .yr{grid-column:1/3;margin:0;font-weight:800;font-size:clamp(20px,2vw,28px);letter-spacing:-.02em;line-height:1.1}
+.xp .org{grid-column:3/7;margin:0}
+.xp .org b{display:block;font-weight:800;font-size:clamp(20px,2vw,28px);letter-spacing:-.02em;line-height:1.1}
+.xp .org span{display:block;margin-top:6px;color:#55524B}
+.xp .tx{grid-column:8/13;margin:0}
+.xp .tx p{margin:0 0 10px}
+.xp ul{margin:0;padding:0;list-style:none}
+.xp li{padding-left:1.2em;text-indent:-1.2em;margin:0 0 6px}
+.xp li::before{content:"— "}
+.xp li b{font-weight:700}
+.edu{padding-bottom:120px}
+.edu .row{grid-column:1/13;display:grid;grid-template-columns:subgrid;padding:22px 0;border-bottom:1px solid var(--ink)}
+.edu .yr{grid-column:1/3;margin:0;font-weight:800;font-size:22px}
+.edu .t{grid-column:3/8;margin:0;font-weight:700}
+.edu .d{grid-column:8/13;margin:0}
+.s4 .pdf[hidden]{display:none}
+.s4 #pdfmsg{display:block;margin-top:8px;font-size:14px;color:#55524B}
+.s4 .pdf{grid-column:1/6;margin:0;align-self:start}
+.s4 .pdf button{font:inherit;cursor:pointer;background:transparent;display:inline-block;color:var(--ink);font-weight:700;text-decoration:none;border:2px solid var(--ink);padding:12px 20px;min-height:44px;box-sizing:border-box}
+.s4 .pdf button:hover{background:var(--ink);color:var(--ground)}
+.s4 .tel{grid-column:7/13;margin:0;font-weight:700;font-size:clamp(18px,2vw,24px)}
+
+.closing{padding:48px var(--mar) 104px;background:linear-gradient(var(--ink),var(--ink)) var(--mar) 0/calc(100% - 2*var(--mar)) 2px no-repeat}
+.closing p{grid-column:1/13;margin:0;font-weight:800;font-size:clamp(36px,7vw,112px);line-height:.95;letter-spacing:-.045em;text-wrap:balance}
+.closing .cl1{color:#7A756B}
+.closing .cl2{font-style:italic;margin-top:.12em}
+@media (max-width:800px){
+  .s1 .a,.s1 .b,.s1 .c,.s1 .d{margin:0 0 20px}
+  .s1 .big{margin-bottom:32px}
+  .s1 .c{margin-top:24px}
+  .brands .list{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:26px;line-height:1.15}
+  .brands .list i{display:none}
+  .xp .org span,.xp .tx{margin-top:4px}
+}
+@media (max-width:800px){.xp .row,.edu .row{display:flex;flex-direction:column;gap:10px}}
+
+@media (max-width:800px){
+  .g>*,.s3 .row>*{grid-column:1/-1 !important}
+  .s3 .row{display:flex;flex-direction:column;gap:12px}
+  .s2 .f2,.s2 .f4{margin-top:0}
+  .ovg{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ovg i:nth-child(n+5){display:none}
+  header .id{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<div class="ovg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div id="stage">
+  <canvas id="gl" role="img" aria-label="Forma organica morbida a gradienti che si trasforma e ruota lentamente; ogni zona mostra un'area di lavoro. Trascinando in orizzontale si accelera o si rallenta la rotazione."></canvas>
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <a class="down" href="#cv-start" aria-label="Scorri al curriculum"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5v17M7 15l7 7 7-7"/></svg></a>
+  <header><div class="g"><div class="id"><p class="nm" aria-label="Edoardo Andreoni"><span class="m"><span style="--d:0.10s">Edoardo</span></span> <span class="m"><span style="--d:0.22s">Andreoni</span></span></p><p class="rl" aria-label="Creative Director"><span class="m"><span style="--d:0.70s">Creative</span></span> <span class="m"><span style="--d:0.84s">Director</span></span></p><p class="cl" aria-label="Brand Strategy, Audiovisual, Sound Design, AI"><span class="m"><span style="--d:1.20s">Brand Strategy</span></span> <span class="m"><span style="--d:1.33s">·</span></span> <span class="m"><span style="--d:1.46s">Audiovisual</span></span> <span class="m"><span style="--d:1.59s">·</span></span> <span class="m"><span style="--d:1.72s">Sound Design</span></span> <span class="m"><span style="--d:1.85s">·</span></span> <span class="m"><span style="--d:1.98s">AI</span></span></p></div></div></header>
+</div>
+<main class="rest" id="cv-start">
+  <section class="g s1">
+    <h2 class="label">Chi sono</h2>
+    <p class="big">Swiss precision, Italian soul.</p>
+    <p class="a">Art Director e Creative Director con oltre 25 anni di esperienza nella progettazione di identità visive e progetti di comunicazione per brand nazionali e internazionali. Ho lavorato tra brand identity, comunicazione corporate, editoria digitale e progetti interattivi, seguendo ogni progetto dal concept alla realizzazione e coordinando team, clienti, partner e budget.</p>
+    <p class="b">Negli ultimi anni ho portato questo metodo nella comunicazione digitale e nel mondo della formazione: strategia, web, advertising e produzione diretta di contenuti fotografici, video e audio, con l’AI generativa a supporto del processo creativo.</p>
+    <p class="c rv">25+<small>anni tra comunicazione, brand e digitale</small></p>
+    <p class="d rv">Il mio percorso attraversa moda e alta montagna, sintetizzatori e strategia di brand, fotografia analogica e codice. È da questi incroci che nascono idee che altri non vedono, e che porto nei progetti.</p>
+  </section>
+  <section class="g brands">
+    <h2 class="label">Ho lavorato per</h2>
+    <p class="list rv"><span>Dolce &amp; Gabbana</span> <i>·</i> <span>Campari</span> <i>·</i> <span>Ferrari</span> <i>·</i> <span>TAG Heuer</span> <i>·</i> <span>Martini &amp; Bacardi</span> <i>·</i> <span>UniCredit</span> <i>·</i> <span>Warner Bros</span> <i>·</i> <span>Procter &amp; Gamble</span> <i>·</i> <span>BTicino</span> <i>·</i> <span>Banca Sella</span> <i>·</i> <span>Ortovox</span> <i>·</i> <span>Skylotec</span></p>
+  </section>
+  <section class="g s3">
+    <h2 class="label">Come lavoro</h2>
+    <div class="row"><h3>Collego mondi lontani</h3><p>Le soluzioni migliori arrivano spesso da un altro campo: un ritmo di montaggio preso dalla musica, una palette presa da una parete di roccia, un’interfaccia pensata come un racconto.</p></div>
+    <div class="row"><h3>Cambio angolo prima di scegliere</h3><p>Guardo un problema da più lati, anche quelli che nessuno ha chiesto, e scarto l’ovvio quando l’ovvio non basta.</p></div>
+    <div class="row"><h3>Mostro invece di spiegare</h3><p>Un’idea la faccio vedere presto: un’immagine, un suono, un video di prova, un’app che funziona.</p></div>
+    <div class="row"><h3>Lavoro sul campo</h3><p>Giro in parete con le guide alpine, registro i suoni dove nascono, scatto dove succedono le cose. Il contenuto vero si trova lì.</p></div>
+    <div class="row"><h3>Curo il dettaglio fino all’ultimo</h3><p>La consistenza di un materiale, il respiro di un taglio, il volume di un passo nella neve: è lì che un progetto diventa riconoscibile.</p></div>
+  </section>
+  <section class="g xp">
+    <h2 class="label">Dove l’ho fatto</h2>
+    <div class="row rv"><p class="yr">2021 – oggi</p><p class="org"><b>Ossola Outdoor School</b><span>Comunicazione e Digital Marketing · collaborazione progettuale continuativa</span></p><div class="tx"><p>Gestione autonoma della comunicazione e del marketing digitale, dalla pianificazione alla produzione dei contenuti, dalle campagne pubblicitarie al monitoraggio dei risultati.</p><ul><li>Strategia di comunicazione e promozione digitale, proposta degli investimenti pubblicitari.</li><li>Campagne Meta Ads: pianificazione, gestione, ottimizzazione, budget diretto.</li><li>Monitoraggio di copertura, contatti, richieste, iscrizioni, costi per contatto e conversioni.</li><li>Ideazione, produzione e post-produzione di foto e video, anche con riprese sul campo.</li><li>Progettazione, realizzazione e gestione del sito web.</li><li>Materiali promozionali con contenuti originali e AI generativa; corsi, eventi, partnership e sponsorizzazioni.</li></ul></div></div>
+    <div class="row rv"><p class="yr">2019 – oggi</p><p class="org"><b>Indipendente</b><span>Creative Director e content creator</span></p><div class="tx"><ul><li>Strategie e contenuti per marchi outdoor come Ortovox e Skylotec.</li><li>Contenuti con AI generativa e prototipi di webapp per clienti.</li><li>Consulenza di digital transformation con Agile e Design Thinking.</li></ul></div></div>
+    <div class="row rv"><p class="yr">2016 – 2019</p><p class="org"><b>ECOLE, Milano</b><span>Project Manager e Training Consultant</span></p><div class="tx"><p>Percorsi formativi europei (Erasmus+) e piani di formazione finanziata per le aziende, dal bisogno iniziale alla rendicontazione.</p></div></div>
+    <div class="row rv"><p class="yr">1998 – 2016</p><p class="org"><b>Libero professionista</b><span>Art director, graphic designer editoriale, fotografo, direttore della fotografia, UI/UX designer</span></p><div class="tx"><ul><li><b>2009 – 2011 · Dolce &amp; Gabbana, Swide.</b> Senior Art Director e Digital Content Manager del magazine online del marchio: restyling concettuale e grafico, produzione quotidiana con giornalisti e stylist.</li><li><b>2008 – 2013 · CogitanZ, Head of Visual Department.</b> Progetti completi per Dolce &amp; Gabbana, Campari e UniCredit, dalla strategia alla consegna. Reparto creativo a Milano, produzione a Buenos Aires, team internazionali fino a 14 persone.</li><li><b>1999 – 2000 · Sapient, Etnoteam, Senior Designer.</b> La new economy vissuta da dentro, in grandi team internazionali, per Ferrari, BTicino e Banca Sella.</li><li><b>Case editrici, PMI e altri clienti.</b> Grafica editoriale, brand identity, fotografia, video e progetti digitali, seguiti in autonomia dal concept alla consegna.</li></ul></div></div>
+  </section>
+  <section class="g s3">
+    <h2 class="label">Cosa so fare</h2>
+    <div class="row"><h3>Vedere il marchio</h3><p>Leggo storia e identità di un’azienda e le traduco in concept, campagne e linee guida coerenti su tutti i canali.</p></div>
+    <div class="row"><h3>Dare forma alle immagini</h3><p>Fotografia e direzione della fotografia, graphic ed editorial design, tipografia, UI/UX.</p></div>
+    <div class="row"><h3>Far muovere le storie</h3><p>Video, montaggio, motion graphics, contenuti brevi per i social, dalla pianificazione alla pubblicazione.</p></div>
+    <div class="row"><h3>Dare voce al silenzio</h3><p>Sound design, registrazione, Foley, voice-over, sintesi sonora: il suono pensato con l’immagine, già dal concept.</p></div>
+    <div class="row"><h3>Costruire strumenti</h3><p>Web app con GitHub e Cloudflare (D1, R2), interaction design con Processing e Arduino, AI generativa.</p></div>
+    <div class="row"><h3>Portare a casa il progetto</h3><p>Team, budget, fornitori, scadenze, controllo qualità. Fino alla consegna.</p></div>
+  </section>
+  <section class="g edu">
+    <h2 class="label">Formazione</h2>
+    <div class="row rv"><p class="yr">2024</p><p class="t">Talent Garden · Digital Restart Data Analysis Master</p><p class="d">Data analysis, Python, machine learning, data visualization.</p></div>
+    <div class="row rv"><p class="yr">2020</p><p class="t">Talent Garden · Digital Transformation Master</p><p class="d">Strategia digitale, user experience, Agile, change management.</p></div>
+  </section>
+  <section class="g s4">
+    <h2 class="label">Contatti</h2>
+    <h2 class="huge">parliamone.</h2>
+    <p>Hai un brief, una campagna o un brand che vuole comunicare meglio? Scrivimi due righe.</p>
+    <p class="mail">edoandreoni@gmail.com</p>
+    
+    <p class="tel">+39 347 7788058</p>
+  </section>
+  <section class="g closing">
+    <p class="cl1 rv">L’AI fa parte del processo.</p>
+    <p class="cl2 rv">La visione resta umana.</p>
+  </section>
+  <footer><div class="g"><span>© 2026 Edoardo Andreoni</span><span>Creative Director</span></div></footer>
+</main>
+
+<ul class="sr" id="sr"></ul>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  var SKILLS = [
+    'Direzione creativa','Art direction','Brand strategy','Brand identity','Concept','Storytelling',
+    'Fotografia','Direzione della fotografia','Post-produzione','Video e montaggio','Color grading','Motion graphics',
+    'Sound design','Foley','Voice-over','Sintesi sonora','AI generativa','Prompt design',
+    'Coding','Web app','Cloudflare','Interaction design','UI/UX','Tipografia',
+    'Editoria','Content strategy','Social media','Campagne Meta','Data analysis',
+    'Project management','Team leadership','Formazione','Design Thinking','Agile','Prototipazione'
+  ];
+  function hx(h){ return [parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)]; }
+  var GRADS = [
+    ['#EFDF06','#FF7A59'],['#7CB96B','#1FA2A6'],['#FF5D8F','#FFB84D'],['#3B5BDB','#8E5CF7'],['#1FA2A6','#3B5BDB'],['#FFB84D','#FF5D8F'],
+    ['#8E5CF7','#FF5D8F'],['#1FA2A6','#7CB96B'],['#FF7A59','#EFDF06'],['#3B5BDB','#1FA2A6'],['#C1CE5F','#7CB96B'],['#FF5D8F','#8E5CF7']
+  ].map(function(g){ return [hx(g[0]),hx(g[1])]; });
+  function rgb(c,a){ return 'rgba('+Math.round(c[0])+','+Math.round(c[1])+','+Math.round(c[2])+','+(a===undefined?1:a)+')'; }
+  var INK = '#1B1B19';
+
+  var sr = document.getElementById('sr');
+  SKILLS.forEach(function(n){ var li=document.createElement('li'); li.textContent=n; sr.appendChild(li); });
+
+  // Sei vertici: X+, X-, Y+, Y-, Z+, Z-. Base = ottaedro regolare, finale = solido asimmetrico.
+  var BASE  = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+  var FINAL = [[1.15,0.12,-0.08],[-0.85,-0.05,0.18],[0.10,1.30,0.12],[-0.14,-0.80,-0.10],[0.12,-0.05,0.95],[-0.16,0.14,-1.25]];
+  function smooth(a,b,x){ var t=Math.max(0,Math.min(1,(x-a)/(b-a))); return t*t*(3-2*t); }
+  // m = 0 forma piatta, poi profondità, poi asimmetria
+  function morph(m){
+    var zs = smooth(0,0.33,m), a = smooth(0.2,1,m), out=[], c=[0,0,0];
+    for(var i=0;i<6;i++){
+      var v=[0,1,2].map(function(k){ return BASE[i][k]*(1-a)+FINAL[i][k]*a; });
+      v[2]*=zs; out.push(v); c[0]+=v[0]/6; c[1]+=v[1]/6; c[2]+=v[2]/6;
+    }
+    return out.map(function(v){ return [(v[0]-c[0])*0.85,(v[1]-c[1])*0.85,(v[2]-c[2])*0.85]; });
+  }
+  // Facce: una per combinazione di segni. Posizione dell'etichetta fissa, uguale per facce opposte.
+  // una zona per ogni competenza, distribuite in modo uniforme sulla forma
+  var DIRS = [];
+  for(var q=0;q<SKILLS.length;q++){ var yy = 1 - 2*(q+0.5)/SKILLS.length, rr = Math.sqrt(1-yy*yy), th = q*2.39996; DIRS.push([Math.cos(th)*rr, yy*0.9, Math.sin(th)*rr]); }
+  var FACES = DIRS.map(function(d,i){ return { idx:[0,2,4], dir:d, i:i, k:0 }; });
+  var N = 25, MINI = [];
+  for(var j=0;j<N;j++) MINI.push(morph(j/(N-1)));
+  var MAIN = morph(1);
+
+  // Poliedro principale in 3D: luci da softbox e ombra sfocata sul fondo
+  var glc = document.getElementById('gl');
+  var HAS3D = !!window.THREE, renderer, scene, camera, body, F3 = [];
+  if(HAS3D){
+    renderer = new THREE.WebGLRenderer({ canvas: glc, antialias: true, alpha: true });
+    renderer.setClearColor(0x000000, 0);
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.VSMShadowMap;
+    scene = new THREE.Scene();
+    camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xe3dccd, 1.0));
+    var key = new THREE.DirectionalLight(0xffffff, 0.8);
+    key.position.set(-1.6, 7, 3);
+    key.castShadow = true;
+    key.shadow.mapSize.set(1024, 1024);
+    key.shadow.camera.left = -4; key.shadow.camera.right = 4; key.shadow.camera.top = 4; key.shadow.camera.bottom = -4;
+    key.shadow.camera.near = 0.5; key.shadow.camera.far = 20;
+    key.shadow.radius = 18; key.shadow.blurSamples = 25; key.shadow.bias = -0.0004;
+    scene.add(key);
+    var rim = new THREE.DirectionalLight(0xdfe8ff, 0.3);
+    rim.position.set(4, 2, -3);
+    scene.add(rim);
+    var floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.17 }));
+    floor.rotation.x = -Math.PI/2; floor.position.y = -1.85; floor.receiveShadow = true;
+    scene.add(floor);
+
+    // Forma organica: sfera deformata da onde lente, colori a gradiente fusi tra otto punti-competenza
+    function lin(c){ var k = new THREE.Color(c[0]/255,c[1]/255,c[2]/255); k.convertSRGBToLinear(); return k; }
+    var ANCH = [];
+    for(var ci=0; ci<GRADS.length; ci++){ var cy_ = 1 - 2*(ci+0.5)/GRADS.length, cr_ = Math.sqrt(1-cy_*cy_), ct_ = ci*2.39996; ANCH.push(new THREE.Vector3(Math.cos(ct_)*cr_, cy_, Math.sin(ct_)*cr_)); }
+    FACES.forEach(function(f){ F3[f.i] = { n: new THREE.Vector3(f.dir[0],f.dir[1],f.dir[2]).normalize() }; });
+    var SC = [1.08, 1.32, 0.95];
+    window.__E = 0.3;
+    // Forma fluida: lobi grandi che si spostano di continuo; più si muove, più si increspa e si allunga
+    window.__rad = function(x,y,z,t){
+      var e = window.__E;
+      return 1 + 0.26*Math.sin(1.9*x + 1.3*y + t*0.00072)
+               + 0.20*Math.sin(2.4*y - 1.7*z + t*0.00055 + 1.7)
+               + 0.16*Math.sin(3.0*z + 2.1*x - t*0.00063 + 0.6)
+               + 0.08*Math.sin(4.6*x - 3.9*y + 3.3*z + t*0.00105)
+               + e*0.10*Math.sin(5.4*(x+0.6*z) + 2.2*y + t*0.0042)
+               + e*0.08*Math.sin(4.1*y - 5.0*z - t*0.0036 + 1.1);
+    };
+    var geo = new THREE.IcosahedronGeometry(1, 14);
+    var nV = geo.attributes.position.count;
+    var DIR = new Float32Array(nV*3), colArr = new Float32Array(nV*3);
+    var L1c = GRADS.map(function(g){ return lin(g[0]); }), L2c = GRADS.map(function(g){ return lin(g[1]); });
+    var tmpC = new THREE.Color();
+    for(var vi=0; vi<nV; vi++){
+      var x=geo.attributes.position.getX(vi), y=geo.attributes.position.getY(vi), z=geo.attributes.position.getZ(vi);
+      var l=Math.sqrt(x*x+y*y+z*z); x/=l; y/=l; z/=l;
+      DIR[vi*3]=x; DIR[vi*3+1]=y; DIR[vi*3+2]=z;
+      var wsum=0, r=0, g=0, bl=0;
+      for(var i=0;i<ANCH.length;i++){
+        var dot = x*ANCH[i].x + y*ANCH[i].y + z*ANCH[i].z;
+        var w = Math.exp(3.2*dot);
+        var s2 = smooth(1.0,0.1,dot);
+        tmpC.copy(L1c[i]).lerp(L2c[i], s2);
+        r+=w*tmpC.r; g+=w*tmpC.g; bl+=w*tmpC.b; wsum+=w;
+      }
+      colArr[vi*3]=r/wsum; colArr[vi*3+1]=g/wsum; colArr[vi*3+2]=bl/wsum;
+    }
+    geo.setAttribute('color', new THREE.BufferAttribute(colArr,3));
+    geo.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(nV*3),3));
+    var posAttr = geo.attributes.position, nrmAttr = geo.attributes.normal;
+    function surf(x,y,z,t){ var r = window.__rad(x,y,z,t); return [x*r*SC[0], y*r*SC[1], z*r*SC[2]]; }
+    window.__updateBlob = function(t){
+      var eps = 0.012;
+      for(var i=0;i<nV;i++){
+        var x=DIR[i*3], y=DIR[i*3+1], z=DIR[i*3+2];
+        var p0 = surf(x,y,z,t);
+        // due tangenti per stimare la normale
+        var ax_ = Math.abs(y)<0.9 ? 0 : 1, ay_ = Math.abs(y)<0.9 ? 1 : 0;
+        var t1x = y*0 - z*ay_, t1y = z*ax_ - x*0, t1z = x*ay_ - y*ax_;
+        var tl = Math.sqrt(t1x*t1x+t1y*t1y+t1z*t1z)||1; t1x/=tl; t1y/=tl; t1z/=tl;
+        var t2x = y*t1z - z*t1y, t2y = z*t1x - x*t1z, t2z = x*t1y - y*t1x;
+        var d1 = [x+eps*t1x, y+eps*t1y, z+eps*t1z], l1=Math.sqrt(d1[0]*d1[0]+d1[1]*d1[1]+d1[2]*d1[2]);
+        var d2 = [x+eps*t2x, y+eps*t2y, z+eps*t2z], l2=Math.sqrt(d2[0]*d2[0]+d2[1]*d2[1]+d2[2]*d2[2]);
+        var p1 = surf(d1[0]/l1,d1[1]/l1,d1[2]/l1,t), p2 = surf(d2[0]/l2,d2[1]/l2,d2[2]/l2,t);
+        var ux=p1[0]-p0[0], uy=p1[1]-p0[1], uz=p1[2]-p0[2], vx=p2[0]-p0[0], vy=p2[1]-p0[1], vz=p2[2]-p0[2];
+        var nx=uy*vz-uz*vy, ny=uz*vx-ux*vz, nz=ux*vy-uy*vx;
+        if(nx*x+ny*y+nz*z < 0){ nx=-nx; ny=-ny; nz=-nz; }
+        var nl=Math.sqrt(nx*nx+ny*ny+nz*nz)||1;
+        posAttr.setXYZ(i,p0[0],p0[1],p0[2]);
+        nrmAttr.setXYZ(i,nx/nl,ny/nl,nz/nl);
+      }
+      posAttr.needsUpdate = true; nrmAttr.needsUpdate = true;
+    };
+    window.__surfPoint = function(dir,t){
+      var q = surf(dir.x,dir.y,dir.z,t);
+      return new THREE.Vector3(q[0],q[1],q[2]);
+    };
+    window.__updateBlob(0);
+    var mesh = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.5, metalness: 0.0, clearcoat: 0.25, clearcoatRoughness: 0.45 }));
+    mesh.castShadow = true; mesh.frustumCulled = false;
+    body = new THREE.Group(); body.add(mesh); scene.add(body);
+  }
+
+  var cv = document.getElementById('cv'), ctx = cv.getContext('2d'), stage = document.getElementById('stage');
+  var W=0,H=0,dpr=1,topH=88,stripH=100,cy0=0,R=100,L=0,CW=0,rows=1,perRow=25,cell=40;
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio||1, 2);
+    W = stage.clientWidth; H = stage.clientHeight;
+    var mar = Math.max(16, Math.min(48, W*0.032));
+    var maxW = Math.min(W,1440);
+    L = (W-maxW)/2 + mar; CW = maxW - 2*mar;
+    var hd = stage.querySelector('header'); topH = (hd ? hd.offsetHeight : 120) + 8;
+    rows = W<700 ? 2 : 1; perRow = Math.ceil(N/rows);
+    cell = CW/perRow;
+    var rowH = Math.max(34, Math.min(90, cell*1.05));
+    stripH = 24;
+    var avail = H - topH - stripH;
+    cy0 = topH + avail/2 - Math.min(36, avail*0.06);
+    R = Math.max(50, Math.min(W*(W<700 ? 0.4 : 0.32), 380, (avail/2)/0.98));
+    cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    resize.rowH = rowH;
+    if(HAS3D){
+      renderer.setPixelRatio(dpr); renderer.setSize(W,H,false);
+      camera.aspect = W/H;
+      var half = Math.tan(camera.fov*Math.PI/360), dist = 1.45*(H/2)/(R*half);
+      camera.position.set(0, dist*0.2, dist*0.98);
+      camera.lookAt(0,0,0);
+      camera.setViewOffset(W,H,0,-(cy0-H/2),W,H);
+      camera.updateProjectionMatrix();
+    }
+  }
+  window.addEventListener('resize', resize); resize();
+  try { document.fonts.load('700 28px "Hanken Grotesk"'); document.fonts.load('800 60px "Hanken Grotesk"'); document.fonts.ready.then(resize); } catch(e){}
+
+  function rot(p,rx,ry,rz){
+    var x=p[0],y=p[1],z=p[2], c=Math.cos(rx), s=Math.sin(rx);
+    var y1=y*c-z*s, z1=y*s+z*c;
+    c=Math.cos(ry); s=Math.sin(ry);
+    var x2=x*c+z1*s, z2=-x*s+z1*c;
+    c=Math.cos(rz); s=Math.sin(rz);
+    return [x2*c-y1*s, x2*s+y1*c, z2];
+  }
+  var D = 4;
+  // Proietta un solido: restituisce le facce con normale, profondità e centro
+  function project(verts, rx,ry,rz, cx,cy,Rr, twoSided){
+    var pv = verts.map(function(p){ return rot(p,rx,ry,rz); });
+    var pp = pv.map(function(p){ var k = D/(D-p[2]); return [cx + p[0]*Rr*k, cy - p[1]*Rr*k]; });
+    var out = [];
+    FACES.forEach(function(f){
+      var A=pv[f.idx[0]],B=pv[f.idx[1]],C=pv[f.idx[2]];
+      var a1=[B[0]-A[0],B[1]-A[1],B[2]-A[2]], b1=[C[0]-A[0],C[1]-A[1],C[2]-A[2]];
+      var n=[a1[1]*b1[2]-a1[2]*b1[1], a1[2]*b1[0]-a1[0]*b1[2], a1[0]*b1[1]-a1[1]*b1[0]];
+      var l=Math.sqrt(n[0]*n[0]+n[1]*n[1]+n[2]*n[2]);
+      if(l<1e-5) return;
+      n=[n[0]/l,n[1]/l,n[2]/l];
+      var c=[(A[0]+B[0]+C[0])/3,(A[1]+B[1]+C[1])/3,(A[2]+B[2]+C[2])/3];
+      if(n[0]*c[0]+n[1]*c[1]+n[2]*c[2] < 0) n=[-n[0],-n[1],-n[2]];
+      if(twoSided) n[2]=Math.abs(n[2])+0.01;
+      var p3=[pp[f.idx[0]],pp[f.idx[1]],pp[f.idx[2]]];
+      out.push({ f:f, pp:p3, nz:n[2], z:c[2], cx:(p3[0][0]+p3[1][0]+p3[2][0])/3, cy:(p3[0][1]+p3[1][1]+p3[2][1])/3 });
+    });
+    return out;
+  }
+  function path(pp){ ctx.beginPath(); ctx.moveTo(pp[0][0],pp[0][1]); ctx.lineTo(pp[1][0],pp[1][1]); ctx.lineTo(pp[2][0],pp[2][1]); ctx.closePath(); }
+  function fillFace(q, alpha, lw){
+    var g = GRADS[q.f.i], shade = 0.78 + 0.22*q.nz;
+    var vi = q.f.i % 3, oa=(vi+1)%3, ob=(vi+2)%3;
+    var mx=(q.pp[oa][0]+q.pp[ob][0])/2, my=(q.pp[oa][1]+q.pp[ob][1])/2;
+    var gr = ctx.createLinearGradient(q.pp[vi][0],q.pp[vi][1],mx,my);
+    gr.addColorStop(0, rgb(g[0])); gr.addColorStop(1, rgb(g[1]));
+    path(q.pp);
+    ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = gr; ctx.fill();
+    ctx.fillStyle = 'rgba(27,27,25,'+(1-shade).toFixed(3)+')'; ctx.fill(); ctx.restore();
+    path(q.pp); ctx.strokeStyle = INK; ctx.lineWidth = lw; ctx.stroke();
+  }
+
+  var T = 0, last = 0, ax = 0.55, ay = 0.7, az = 0.1;
+  function omega(t){
+    return [
+      0.00005 + 0.00018*Math.sin(t/9300+1.0) + 0.00009*Math.sin(t/4700+2.2),
+      0.00030 + 0.00010*Math.sin(t/11700)     + 0.00005*Math.sin(t/5300+0.7),
+      0.00002 + 0.00010*Math.sin(t/13100+2.5) + 0.00005*Math.sin(t/6100+4.0)
+    ];
+  }
+  var cur = -1;
+
+  // Etichette: al massimo tre alla volta, con una piccola croce; entrano ed escono lentamente, con dissolvenze morbide
+  var NSK = SKILLS.length, ACTIVE = [], PROG = [], SINCE = [], SIDE = [], LX = [], LY = [], lastSpawn = 99999;
+  for(var z=0; z<NSK; z++){ PROG.push(0); SINCE.push(0); SIDE.push(1); LX.push(null); LY.push(null); }
+  function ease(p){ return p*p*(3-2*p); }
+  function drawLabels(dt){
+    var fs = Math.max(13, Math.min(19, W*0.015));
+    ctx.font = '700 '+fs+'px "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif';
+    ctx.textBaseline = 'middle';
+    var bh = fs + 12, s = 6;
+    var info = FACES.map(function(f){
+      var d = F3[f.i];
+      var wn = d.n.clone().applyQuaternion(body.quaternion), wc = window.__surfPoint(d.n, T*0.6).applyQuaternion(body.quaternion);
+      var facing = wn.dot(camera.position.clone().sub(wc).normalize());
+      var p = wc.clone().project(camera);
+      return { i:f.i, facing:facing, x:(p.x*0.5+0.5)*W, y:(-p.y*0.5+0.5)*H };
+    });
+    // posizione addolcita: il nome segue la forma senza tremare
+    info.forEach(function(q){
+      var a = 1 - Math.exp(-dt/160);
+      if(LX[q.i] === null || PROG[q.i] === 0){ LX[q.i] = q.x; LY[q.i] = q.y; }
+      else { LX[q.i] += (q.x - LX[q.i])*a; LY[q.i] += (q.y - LY[q.i])*a; }
+    });
+    // un nome resta circa 4,5 secondi, o finché la sua zona non gira dietro
+    ACTIVE = ACTIVE.filter(function(i){ SINCE[i] += dt; return info[i].facing > 0.2 && SINCE[i] < 4500; });
+    var VIS = info.filter(function(q){ return ACTIVE.indexOf(q.i) >= 0 || PROG[q.i] > 0.02; });
+    lastSpawn += dt;
+    if(VIS.length < 3 && lastSpawn > 1400){
+      var cand = info.filter(function(q){
+        return q.facing > 0.7 && PROG[q.i] === 0 &&
+          VIS.every(function(a){ return Math.abs(LY[a.i]-q.y) > 70 || Math.abs(LX[a.i]-q.x) > 280; });
+      }).sort(function(a,b){ return b.facing - a.facing; });
+      if(cand.length){ var c = cand[0].i; ACTIVE.push(c); SINCE[c] = 0; SIDE[c] = cand[0].x >= W*0.5 ? 1 : -1; lastSpawn = 0; }
+    }
+    info.forEach(function(q){
+      var on = ACTIVE.indexOf(q.i) >= 0;
+      PROG[q.i] = Math.max(0, Math.min(1, PROG[q.i] + (on ? dt/1300 : -dt/1700)));
+      var k = ease(PROG[q.i]);
+      if(k < 0.005) return;
+      var x = LX[q.i], y0 = LY[q.i], txt = SKILLS[q.i], tw = ctx.measureText(txt).width, bw = tw + 16;
+      var bx = SIDE[q.i] > 0 ? x + 14 : x - 14 - bw;
+      // safe zone: il nome resta sempre dentro i margini dello schermo
+      bx = Math.max(L, Math.min(bx, L + CW - bw));
+      var y = Math.max(topH + bh/2, Math.min(y0, H - 56 - bh/2)) + (1-k)*8;
+      ctx.save();
+      ctx.globalAlpha = k;
+      ctx.strokeStyle = INK; ctx.lineWidth = 1.5; ctx.lineCap = 'round';
+      var cs = s*(0.6 + 0.4*k);
+      ctx.beginPath(); ctx.moveTo(x-cs, y0); ctx.lineTo(x+cs, y0); ctx.moveTo(x, y0-cs); ctx.lineTo(x, y0+cs); ctx.stroke();
+      ctx.fillStyle = 'rgba(237,234,228,0.9)';
+      ctx.beginPath();
+      if(ctx.roundRect) ctx.roundRect(bx, y - bh/2, bw, bh, bh/2); else ctx.rect(bx, y - bh/2, bw, bh);
+      ctx.fill();
+      ctx.fillStyle = INK; ctx.textAlign = 'left';
+      ctx.fillText(txt, bx + 8, y + 1);
+      ctx.restore();
+    });
+  }
+
+  // Striscia dei venticinque anni: dal cerchio perfetto alla forma organica complessa
+  var RAMP = ['#EFDF06','#FFB84D','#FF7A59','#FF5D8F','#8E5CF7','#3B5BDB','#1FA2A6','#7CB96B','#C1CE5F'].map(hx);
+  function ramp(u){
+    u = Math.max(0,Math.min(1,u))*(RAMP.length-1);
+    var i = Math.min(RAMP.length-2, Math.floor(u)), f = u-i;
+    return [0,1,2].map(function(k){ return RAMP[i][k]*(1-f)+RAMP[i+1][k]*f; });
+  }
+  function drawStrip(){
+    var top = H - stripH + 10;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(27,27,25,0.55)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(L, top); ctx.lineTo(L+CW, top); ctx.stroke();
+    ctx.restore();
+    var rowH = resize.rowH, Rm = Math.min(cell*0.40, rowH*0.40);
+    for(var j=0;j<N;j++){
+      var m = j/(N-1), r = Math.floor(j/perRow), c = j%perRow;
+      var cx = L + (c+0.5)*cell, cy = top + 14 + r*rowH + rowH*0.5;
+      ctx.beginPath();
+      for(var k=0;k<=64;k++){
+        var th = k/64*Math.PI*2;
+        var rr = 1 + m*(0.22*Math.sin(2*th + T*0.0006 + j*0.35) + 0.16*Math.sin(3*th - T*0.00045 + 1.2 + j*0.2) + 0.09*Math.sin(5*th + T*0.0008 + 2.1));
+        var px = cx + Math.cos(th)*Rm*rr*(1+0.12*m), py = cy + Math.sin(th)*Rm*rr;
+        if(k===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+      }
+      ctx.closePath();
+      var g = ctx.createLinearGradient(cx-Rm,cy-Rm,cx+Rm,cy+Rm);
+      g.addColorStop(0, rgb(ramp(m))); g.addColorStop(1, rgb(ramp(m+0.2)));
+      ctx.fillStyle = g; ctx.fill();
+    }
+  }
+
+  function draw(dt){
+    ctx.clearRect(0,0,W,H);
+    if(HAS3D){
+      body.rotation.set(ax,ay,az,'ZYX');
+      window.__updateBlob(T*0.6);
+      body.updateMatrixWorld(true);
+      renderer.render(scene, camera);
+      drawLabels(dt);
+    }
+  }
+
+  // Il tocco regola solo la velocità: trascina a destra per accelerare, a sinistra per rallentare
+  var dragging = false, px = 0, speed = 1.3, target = 1.3;
+  glc.addEventListener('pointerdown', function(e){
+    dragging = true; px = e.clientX;
+    try { glc.setPointerCapture(e.pointerId); } catch(err){}
+    glc.classList.add('drag');
+  });
+  glc.addEventListener('pointermove', function(e){
+    if(!dragging) return;
+    var dx = e.clientX - px; px = e.clientX;
+    target = Math.max(0.15, Math.min(8, target*Math.exp(dx*0.006)));
+  });
+  function endDrag(){ dragging = false; glc.classList.remove('drag'); }
+  glc.addEventListener('pointerup', endDrag);
+  glc.addEventListener('pointercancel', endDrag);
+
+  function frame(ms){
+    var dt = last ? Math.min(ms-last,50) : 0; last = ms;
+    T += dt;
+    speed += (target - speed)*(1-Math.exp(-dt/300));
+    var w = omega(T);
+    ax += w[0]*dt*speed; ay += w[1]*dt*speed; az += w[2]*dt*speed;
+    var spd = Math.hypot(w[0],w[1],w[2])*speed;
+    var eT = Math.min(1.25, 0.28 + spd*150);
+    if(window.__E !== undefined) window.__E += (eT - window.__E)*(1-Math.exp(-dt/220));
+    if(stage.getBoundingClientRect().bottom > 0) draw(dt);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  function split(el, letters, step){
+    var txt = el.textContent.trim();
+    el.setAttribute('aria-label', txt); el.textContent = '';
+    var parts = letters ? txt.split('') : txt.split(/\s+/);
+    parts.forEach(function(w,i){
+      var m = document.createElement('span'); m.className = 'wm'; m.setAttribute('aria-hidden','true');
+      var s = document.createElement('span'); s.textContent = w; s.style.setProperty('--d', (i*step).toFixed(3)+'s');
+      m.appendChild(s); el.appendChild(m);
+      if(!letters && i < parts.length-1) el.appendChild(document.createTextNode(' '));
+    });
+  }
+  document.querySelectorAll('.s1 .big').forEach(function(e){ split(e,false,0.07); });
+  document.querySelectorAll('.s3 h3').forEach(function(e){ split(e,false,0.06); });
+  document.querySelectorAll('.s4 .huge').forEach(function(e){ split(e,true,0.05); });
+  [['.s1 .a',0.15],['.s1 .b',0.3],['.s4 .pdf',0.4],['.s4 .tel',0.45],['.s4 p:not(.mail)',0.2],['.s4 .mail',0.35],['.closing .cl2',0.25],['.rest footer',0]].forEach(function(r){
+    document.querySelectorAll(r[0]).forEach(function(e){ e.classList.add('rv'); e.style.setProperty('--d', r[1]+'s'); });
+  });
+  var pend = Array.prototype.slice.call(document.querySelectorAll('.rest .label, .rest .big, .rest .rv, .rest .row, .rest .huge'));
+  var timer = null;
+  function check(){
+    var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    pend = pend.filter(function(e){
+      var r = e.getBoundingClientRect();
+      if(r.top < vh*0.9 && r.bottom > 0){ e.classList.add('in'); return false; }
+      return true;
+    });
+    if(!pend.length && timer){ clearInterval(timer); timer = null; }
+  }
+  window.addEventListener('scroll', check, { passive: true });
+  window.addEventListener('resize', check);
+  timer = setInterval(check, 250);
+  check();
+})();
+</script>
+
+</body>
+</html>
