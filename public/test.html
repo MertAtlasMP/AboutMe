@@ -208,6 +208,24 @@ header .cl{margin:8px 0 0;font-weight:500;font-size:clamp(14px,1.5vw,20px);line-
     <p class="dd rv">La forma è una montagna vista dall'alto: curve di livello che respirano. Le competenze sono quote sulla carta, segnate da una croce rossa e scritte a macchina, poi cancellate.</p>
     <div class="dv dv3"><canvas id="d3" role="img" aria-label="Curve di livello in movimento; le competenze compaiono come quote sulla mappa"></canvas></div>
   </section>
+  <section class="g dev">
+    <h2 class="label">Dev04 · Raggiera</h2>
+    <h3 class="dn">Dev04</h3>
+    <p class="dd rv">La nuvola di punti a inchiostro, direttamente sulla griglia. Quando una competenza si accende, i punti della zona prendono colore e tirano fili sottili verso il suo centro. Il nome si decifra lettera per lettera.</p>
+    <div class="dv dvx"><canvas id="d4" role="img" aria-label="Nuvola di punti a inchiostro; le competenze si accendono come raggiere colorate"></canvas></div>
+  </section>
+  <section class="g dev">
+    <h2 class="label">Dev05 · Aghi</h2>
+    <h3 class="dn">Dev05</h3>
+    <p class="dd rv">Ogni punto diventa un ago piantato nella forma, come limatura di ferro. Dove passa una competenza gli aghi si allungano e si colorano. Il nome arriva con le lettere larghe, poi si stringe.</p>
+    <div class="dv dvx"><canvas id="d5" role="img" aria-label="Forma fatta di aghi; le competenze fanno allungare e colorare gli aghi"></canvas></div>
+  </section>
+  <section class="g dev">
+    <h2 class="label">Dev06 · Retino</h2>
+    <h3 class="dn">Dev06</h3>
+    <p class="dd rv">La forma stampata a retino: punti grandi in ombra, piccoli in luce. La competenza è una macchia di colore sovrastampata. Il nome sale da sotto una riga colorata, come un titolo.</p>
+    <div class="dv dvx"><canvas id="d6" role="img" aria-label="Sfera a retino tipografico; le competenze compaiono come macchie di colore"></canvas></div>
+  </section>
   <div class="g tnote"><span style="grid-column:1/13">Pagina di test · <a href="/">torna al curriculum</a></span></div>
 </main>
 
@@ -798,6 +816,109 @@ header .cl{margin:8px 0 0;font-weight:500;font-size:clamp(14px,1.5vw,20px);line-
       c.globalAlpha = 1;
     });
   })();
+
+  // ───────── Dev04, Dev05, Dev06 · variazioni della nuvola di punti, sulla griglia della pagina ─────────
+  var INK2 = '#1B1B19', PAL2 = ['#E2001A','#FF5D2A','#FF3D7F','#7A45F0','#2F4BE0','#0E9AA0','#3E9A3A','#F2A100'];
+  function cloud(id, o){
+    var cv = document.getElementById(id); if(!cv) return;
+    var S = fit(cv); window.addEventListener('resize', function(){ S = fit(cv); });
+    var P = fib(o.n), A = fib(SK.length), n = SK.length;
+    var act = [], prog = [], since = [], side = [], T = 0, ay = o.phase || 0, lastSpawn = 99999;
+    for(var i=0;i<n;i++){ prog.push(0); since.push(0); side.push(1); }
+    loop(cv.parentNode, function(dt){
+      T += dt; ay += dt*0.00021;
+      var ax = 0.3 + 0.16*Math.sin(T*0.00011 + (o.phase||0)), cx=Math.cos(ax), sx=Math.sin(ax), cy=Math.cos(ay), sy=Math.sin(ay);
+      var w=S.w, h=S.h, c=S.ctx, R=Math.min(w*0.3,h*0.38), ox=w/2, oy=h/2, D=3.2;
+      function rot(x,y,z){ var x1=x*cy+z*sy, z1=-x*sy+z*cy; return [x1, y*cx-z1*sx, y*sx+z1*cx]; }
+      function pr2(q){ var k=D/(D-q[2]); return [ox+q[0]*R*k, oy-q[1]*R*k]; }
+      c.clearRect(0,0,w,h);
+      var info = A.map(function(a,i){ var q=rot(a[0],a[1],a[2]), p=pr2(q); return { i:i, z:q[2], x:p[0], y:p[1] }; });
+      act = act.filter(function(i){ since[i]+=dt; return info[i].z > 0.1 && since[i] < 5200; });
+      var vis = info.filter(function(q){ return prog[q.i] > 0 || act.indexOf(q.i) >= 0; });
+      lastSpawn += dt;
+      if(vis.length < 3 && lastSpawn > 1600){
+        var cand = info.filter(function(q){ return q.z > 0.62 && prog[q.i] === 0 && vis.every(function(a){ return Math.abs(a.y-q.y) > 64 || Math.abs(a.x-q.x) > 300; }); })
+                       .sort(function(a,b){ return b.z-a.z; });
+        if(cand.length){ var k0=cand[0].i; act.push(k0); since[k0]=0; side[k0] = cand[0].x >= ox ? 1 : -1; lastSpawn = 0; vis.push(cand[0]); }
+      }
+      vis.forEach(function(q){ var on = act.indexOf(q.i) >= 0; prog[q.i] = Math.max(0, Math.min(1, prog[q.i] + (on ? dt/1500 : -dt/1200))); });
+      var env = { c:c, T:T, R:R, w:w, h:h, rot:rot, pr:pr2, info:info };
+      for(var p=0;p<P.length;p++){
+        var a=P[p], wob = 1 + 0.10*Math.sin(2.2*a[0]+T*0.00055) + 0.08*Math.sin(2.7*a[1]-1.4*a[2]+T*0.00047), g=0, gc=0;
+        for(var v=0;v<vis.length;v++){ var b=A[vis[v].i], s = sm(0.9,0.985,a[0]*b[0]+a[1]*b[1]+a[2]*b[2])*ease(prog[vis[v].i]); if(s>g){ g=s; gc=vis[v].i; } }
+        o.point(env, a, wob, g, gc, PAL2[gc%PAL2.length]);
+      }
+      c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+      var fs = Math.max(13, Math.min(18, w*0.015));
+      c.font = o.font(fs); c.textBaseline = 'middle'; c.textAlign = 'left';
+      vis.forEach(function(q){
+        var pr = prog[q.i]; if(pr <= 0) return;
+        var txt = o.upper ? SK[q.i].toUpperCase() : SK[q.i], tw = c.measureText(txt).width;
+        var x = side[q.i] > 0 ? q.x+16 : q.x-16-tw; x = Math.max(16, Math.min(x, w-16-tw));
+        var y = Math.max(fs, Math.min(q.y, h-fs*1.5));
+        o.label(env, { txt:txt, tw:tw, x:x, y:y, k:ease(pr), pr:pr, on:act.indexOf(q.i) >= 0, fs:fs, col:PAL2[q.i%PAL2.length], q:q, tick:Math.floor(T/110) });
+        c.globalAlpha = 1;
+      });
+    });
+  }
+  function cross(c, x, y, col, a){ c.globalAlpha = a; c.strokeStyle = col; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x-6,y); c.lineTo(x+6,y); c.moveTo(x,y-6); c.lineTo(x,y+6); c.stroke(); }
+  function pill(c, x, y, w0, fs, a){ c.globalAlpha = a; c.fillStyle = 'rgba(237,234,228,0.92)'; c.fillRect(x-5, y-fs*0.75, w0+10, fs*1.5); }
+  var GL2 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+×/#';
+
+  // Dev04 · Raggiera: i punti accesi tirano fili verso il centro della competenza; testo che si decifra
+  cloud('d4', { n:1700, phase:0.8, upper:true, font:function(fs){ return '700 '+Math.round(fs*0.92)+'px '+FONT; },
+    point:function(e, a, wob, g, gc, col){
+      var c=e.c, rr=wob*(1+0.16*g), q=e.rot(a[0]*rr,a[1]*rr,a[2]*rr), p=e.pr(q), depth=Math.max(0,Math.min(1,(q[2]+1.3)/2.6)), size=(0.9+1.4*depth)*(1+1.3*g);
+      if(g > 0.02){
+        var t=e.info[gc];
+        c.globalAlpha = 0.3*g; c.strokeStyle = col; c.lineWidth = 0.6; c.beginPath(); c.moveTo(p[0],p[1]); c.lineTo(t.x,t.y); c.stroke();
+        c.globalAlpha = Math.min(1, 0.4+0.6*g); c.fillStyle = col;
+      } else { c.globalAlpha = 0.14+0.6*depth; c.fillStyle = INK2; }
+      c.fillRect(p[0]-size/2, p[1]-size/2, size, size);
+    },
+    label:function(e, L){
+      var c=e.c, shown=Math.floor(Math.min(1, L.pr*(L.on?1.5:1))*L.txt.length), s='';
+      for(var j=0;j<L.txt.length;j++) s += (j<shown || L.txt[j]===' ') ? L.txt[j] : GL2[(L.tick*7+j*13+L.q.i*5)%GL2.length];
+      pill(c, L.x, L.y, L.tw, L.fs, L.k); cross(c, L.q.x, L.q.y, L.col, L.k);
+      c.globalAlpha = L.k; c.fillStyle = INK2; c.fillText(s, L.x, L.y+1);
+    }
+  });
+
+  // Dev05 · Aghi: ogni punto è un ago; nella zona attiva gli aghi si allungano e si colorano; testo che si stringe
+  cloud('d5', { n:1500, phase:2.1, font:function(fs){ return '500 '+Math.round(fs*1.05)+'px '+FONT; },
+    point:function(e, a, wob, g, gc, col){
+      var c=e.c, q0=e.rot(a[0]*wob,a[1]*wob,a[2]*wob), r1=wob*(1.05+0.24*g), q1=e.rot(a[0]*r1,a[1]*r1,a[2]*r1), p0=e.pr(q0), p1=e.pr(q1), depth=Math.max(0,Math.min(1,(q0[2]+1.3)/2.6));
+      if(g > 0.02){ c.strokeStyle = col; c.globalAlpha = Math.min(1, 0.35+0.65*g); c.lineWidth = 0.8+0.9*g; }
+      else { c.strokeStyle = INK2; c.globalAlpha = 0.14+0.6*depth; c.lineWidth = 0.8; }
+      c.beginPath(); c.moveTo(p0[0],p0[1]); c.lineTo(p1[0],p1[1]); c.stroke();
+    },
+    label:function(e, L){
+      var c=e.c, n=L.txt.length, extra=(1-L.k)*L.fs*0.9;
+      if(n > 1) extra = Math.max(0, Math.min(extra, (e.w-16-L.x-L.tw)/(n-1)));
+      pill(c, L.x, L.y, L.tw+extra*(n-1), L.fs, L.k*0.9); cross(c, L.q.x, L.q.y, L.col, L.k);
+      c.globalAlpha = L.k; c.fillStyle = INK2;
+      var x=L.x; for(var j=0;j<n;j++){ c.fillText(L.txt[j], x, L.y+1); x += c.measureText(L.txt[j]).width + extra; }
+    }
+  });
+
+  // Dev06 · Retino: sfera a mezzatinta, punti grandi in ombra; la competenza è colore sovrastampato; testo che sale da una riga
+  cloud('d6', { n:1500, phase:3.6, font:function(fs){ return '800 '+Math.round(fs*1.1)+'px '+FONT; },
+    point:function(e, a, wob, g, gc, col){
+      var c=e.c, nq=e.rot(a[0],a[1],a[2]); if(nq[2] < -0.05) return;
+      var rr=wob*(1+0.06*g), q=e.rot(a[0]*rr,a[1]*rr,a[2]*rr), p=e.pr(q);
+      var light=Math.max(0, -0.45*nq[0]+0.55*nq[1]+0.7*nq[2]), r=(0.5+3.0*(1-light))*(e.R/260)*sm(-0.05,0.25,nq[2])*(1+0.9*g);
+      c.globalCompositeOperation = 'multiply';
+      if(g > 0.02){ c.fillStyle = col; c.globalAlpha = Math.min(1, 0.5+0.5*g); } else { c.fillStyle = INK2; c.globalAlpha = 0.85; }
+      c.beginPath(); c.arc(p[0], p[1], Math.max(0.3,r), 0, 6.2832); c.fill();
+    },
+    label:function(e, L){
+      var c=e.c, fs=L.fs, off=(1-L.k)*fs*1.3*(L.on?1:-1);
+      pill(c, L.x, L.y, L.tw, fs, L.k); cross(c, L.q.x, L.q.y, L.col, L.k);
+      c.save(); c.beginPath(); c.rect(L.x-5, L.y-fs*0.75, L.tw+10, fs*1.5); c.clip();
+      c.globalAlpha = 1; c.fillStyle = INK2; c.fillText(L.txt, L.x, L.y+1+off); c.restore();
+      c.globalAlpha = 1; c.fillStyle = L.col; c.fillRect(L.x-5, L.y+fs*0.75, (L.tw+10)*L.k, 3);
+    }
+  });
 })();
 </script>
 </body>
