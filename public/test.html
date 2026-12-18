@@ -226,6 +226,12 @@ header .cl{margin:8px 0 0;font-weight:500;font-size:clamp(14px,1.5vw,20px);line-
     <p class="dd rv">La forma stampata a retino: punti grandi in ombra, piccoli in luce. La competenza è una macchia di colore sovrastampata. Il nome sale da sotto una riga colorata, come un titolo.</p>
     <div class="dv dvx"><canvas id="d6" role="img" aria-label="Sfera a retino tipografico; le competenze compaiono come macchie di colore"></canvas></div>
   </section>
+  <section class="g dev">
+    <h2 class="label">Dev07 · Costellazione, colori accesi</h2>
+    <h3 class="dn">Dev07</h3>
+    <p class="dd rv">Lo sviluppo di Dev01: colori più accesi e luminosi, e 40 competenze che compaiono in un ordine preciso, dalle più richieste alle più specialistiche, con l'AI che torna più volte.</p>
+    <div class="dv dv1"><canvas id="d7" role="img" aria-label="Nuvola di punti che ruota; le competenze compaiono in sequenza come zone luminose colorate con il nome"></canvas></div>
+  </section>
   <div class="g tnote"><span style="grid-column:1/13">Pagina di test · <a href="/">torna al curriculum</a></span></div>
 </main>
 
@@ -919,6 +925,77 @@ header .cl{margin:8px 0 0;font-weight:500;font-size:clamp(14px,1.5vw,20px);line-
       c.globalAlpha = 1; c.fillStyle = L.col; c.fillRect(L.x-5, L.y+fs*0.75, (L.tw+10)*L.k, 3);
     }
   });
+
+  // ───────── Dev07 · sviluppo di Dev01: colori accesi, competenze in sequenza ordinata ─────────
+  (function(){
+    var cv = document.getElementById('d7'); if(!cv) return;
+    var SEQ = ['Direzione creativa','Direzione creativa AI','Brand strategy','Video e montaggio','Sviluppo app con AI',
+      'Sound design','Modelli AI personalizzati','Content strategy','Fotografia','Immagini AI',
+      'Project management','UI/UX','Storytelling','Video AI','Social media',
+      'Motion graphics','Team leadership','Suono e musica AI','Brand identity','Campagne Meta',
+      'Art direction','Workflow AI','Data analysis','Web app','Direzione della fotografia',
+      'Concept','Coding','Post-produzione','Interaction design','Formazione',
+      'Voice-over','Design Thinking','Color grading','Prototipazione','Tipografia',
+      'Agile','Foley','Editoria','Sintesi sonora','Cloudflare'];
+    var NEON = ['#FFE600','#FF4D1F','#FF2E88','#B15CFF','#3D7BFF','#00E5D0','#5CFF5C','#FF9F0A'];
+    var S = fit(cv); window.addEventListener('resize', function(){ S = fit(cv); });
+    var P = fib(1900), A = fib(28), slots = [], next = 0, T = 0, ay = 1.3, lastSpawn = 99999;
+    var GL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+×/#';
+    function rot(x,y,z,cx,sx,cy,sy){ var x1=x*cy+z*sy, z1=-x*sy+z*cy; return [x1, y*cx-z1*sx, y*sx+z1*cx]; }
+    loop(cv.parentNode, function(dt){
+      T += dt; ay += dt*0.00021;
+      var ax = 0.3 + 0.16*Math.sin(T*0.00011), cx=Math.cos(ax), sx=Math.sin(ax), cy=Math.cos(ay), sy=Math.sin(ay);
+      var w=S.w, h=S.h, c=S.ctx, R=Math.min(w*0.26,h*0.4), ox=w/2, oy=h/2, D=3.2;
+      c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.clearRect(0,0,w,h);
+      var info = A.map(function(a){ var q=rot(a[0],a[1],a[2],cx,sx,cy,sy), k=D/(D-q[2]); return { z:q[2], x:ox+q[0]*R*k, y:oy-q[1]*R*k }; });
+      slots.forEach(function(s){
+        if(s.on){ s.since += dt; if(info[s.a].z < 0.1 || s.since > 5200) s.on = false; }
+        s.prog = Math.max(0, Math.min(1, s.prog + (s.on ? dt/1500 : -dt/1200)));
+      });
+      slots = slots.filter(function(s){ return s.on || s.prog > 0; });
+      lastSpawn += dt;
+      if(slots.length < 3 && lastSpawn > 1600){
+        var best = -1, bz = 0.62;
+        for(var i=0;i<A.length;i++){
+          var q = info[i]; if(q.z <= bz) continue;
+          if(slots.some(function(s){ return s.a === i || (Math.abs(info[s.a].y-q.y) < 64 && Math.abs(info[s.a].x-q.x) < 320); })) continue;
+          best = i; bz = q.z;
+        }
+        if(best >= 0){ slots.push({ a:best, s:next % SEQ.length, prog:0, since:0, on:true, side: info[best].x >= ox ? 1 : -1 }); next++; lastSpawn = 0; }
+      }
+      // punti: base chiara, zone attive in colore acceso con alone luminoso
+      c.globalCompositeOperation = 'lighter';
+      for(var p=0;p<P.length;p++){
+        var a=P[p], wob = 1 + 0.10*Math.sin(2.2*a[0]+T*0.00055) + 0.08*Math.sin(2.7*a[1]-1.4*a[2]+T*0.00047), g=0, gs=null;
+        for(var v=0;v<slots.length;v++){ var b=A[slots[v].a], e = sm(0.88,0.985,a[0]*b[0]+a[1]*b[1]+a[2]*b[2])*ease(slots[v].prog); if(e>g){ g=e; gs=slots[v]; } }
+        var rr = wob*(1+0.2*g), q2 = rot(a[0]*rr,a[1]*rr,a[2]*rr,cx,sx,cy,sy), k2 = D/(D-q2[2]);
+        var depth = Math.max(0, Math.min(1, (q2[2]+1.3)/2.6)), size = (0.8+1.5*depth)*(1+2.0*g), x = ox+q2[0]*R*k2, y = oy-q2[1]*R*k2;
+        if(g > 0.02){
+          var col = NEON[gs.s % NEON.length];
+          c.fillStyle = col; c.globalAlpha = 0.16*g; c.fillRect(x-size*1.6, y-size*1.6, size*3.2, size*3.2);
+          c.globalAlpha = Math.min(1, 0.45+0.6*g); c.fillRect(x-size/2, y-size/2, size, size);
+        } else { c.fillStyle = '#EDEAE4'; c.globalAlpha = 0.12+0.5*depth; c.fillRect(x-size/2, y-size/2, size, size); }
+      }
+      c.globalCompositeOperation = 'source-over';
+      // nomi: si decifrano lettera per lettera, poi si rimescolano e svaniscono
+      var fs = Math.max(12, Math.min(17, w*0.014));
+      c.font = '700 '+fs+'px '+FONT; c.textBaseline = 'middle'; c.textAlign = 'left';
+      var tick = Math.floor(T/110);
+      slots.forEach(function(s){
+        if(s.prog <= 0) return;
+        var q = info[s.a], real = SEQ[s.s].toUpperCase(), shown = Math.floor(Math.min(1, s.prog*(s.on?1.5:1))*real.length), txt = '';
+        for(var j=0;j<real.length;j++) txt += (j<shown || real[j]===' ') ? real[j] : GL[(tick*7 + j*13 + s.s*5) % GL.length];
+        var tw = c.measureText(real).width, x = s.side > 0 ? q.x+16 : q.x-16-tw;
+        x = Math.max(16, Math.min(x, w-16-tw));
+        var y = Math.max(fs, Math.min(q.y, h-fs)), kk = ease(s.prog), col = NEON[s.s % NEON.length];
+        c.globalAlpha = kk*0.55; c.fillStyle = '#111110'; c.fillRect(x-5, y-fs*0.75, tw+10, fs*1.5);
+        c.globalAlpha = kk; c.strokeStyle = col; c.lineWidth = 1.5;
+        c.beginPath(); c.moveTo(q.x-6,q.y); c.lineTo(q.x+6,q.y); c.moveTo(q.x,q.y-6); c.lineTo(q.x,q.y+6); c.stroke();
+        c.fillStyle = '#FFFFFF'; c.fillText(txt, x, y+1);
+      });
+      c.globalAlpha = 1;
+    });
+  })();
 })();
 </script>
 </body>
